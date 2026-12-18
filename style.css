@@ -1,0 +1,201 @@
+/* Shared stylesheet for the support and privacy pages.
+   System fonts only; no external resources of any kind. */
+
+:root {
+  --green: #1E4D36;
+  --paper: #F8F0DC;
+  --text: #1B1712;
+  --gold: #B8913F;
+  --bg: var(--paper);
+  --fg: var(--text);
+  --link: var(--green);
+  --rule: var(--gold);
+  --card: #FFFBF0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15130F;
+    --fg: #EDE3CC;
+    --link: #E2C27A;
+    --rule: #8A6C2E;
+    --card: #1F1C16;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, sans-serif;
+  font-size: 1.25rem; /* about 20 px */
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+html[lang="ar"] body {
+  line-height: 1.85;
+}
+
+.page {
+  max-width: 42em;
+  margin: 0 auto;
+  padding: 1.25em 1.1em 2em;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em 1em;
+  padding-block-end: 1em;
+  border-block-end: 3px solid var(--rule);
+}
+
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.brand img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  flex: none;
+}
+
+.brand-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+/* Links */
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0.35em 1em;
+  border: 2px solid var(--link);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Content */
+h1 {
+  font-size: 1.7em;
+  line-height: 1.35;
+  margin: 1em 0 0.5em;
+  color: var(--fg);
+}
+
+h2 {
+  font-size: 1.3em;
+  line-height: 1.4;
+  margin: 1.6em 0 0.4em;
+}
+
+p,
+li {
+  margin: 0 0 0.9em;
+}
+
+.intro {
+  font-size: 1.1em;
+}
+
+.effective {
+  font-style: normal;
+  opacity: 0.9;
+}
+
+ol.policy,
+ul.faq {
+  padding-inline-start: 1.6em;
+  margin: 1em 0;
+}
+
+html[lang="ar"] ol.policy {
+  list-style-type: arabic-indic;
+}
+
+ol.policy > li {
+  margin-block-end: 1.2em;
+  padding-inline-start: 0.3em;
+}
+
+ol.policy > li::marker {
+  font-weight: 700;
+  color: var(--link);
+}
+
+.item-title {
+  font-weight: 700;
+}
+
+ul.faq > li {
+  margin-block-end: 1.1em;
+}
+
+.q {
+  display: block;
+  font-weight: 700;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Footer */
+.site-footer {
+  margin-block-start: 2.5em;
+  padding-block-start: 1em;
+  border-block-start: 3px solid var(--rule);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+}
+
+.site-footer li {
+  margin: 0;
+}
